@@ -1,0 +1,127 @@
+{
+  "hotel_profile": "Serene Vista Hotel is a 4-star city hotel located 20 minutes from the airport and 10 minutes from the city center.",
+  "contact": {
+    "phone": "+94 11 234 5678",
+    "whatsapp": "+94 77 123 4567",
+    "email": "reservations@serenevistahotel.lk",
+    "address": "No. 25, Lake Road, Colombo, Sri Lanka"
+  },
+  "checkin_checkout": {
+    "check_in": "14:00",
+    "check_out": "12:00",
+    "early_check_in": "Subject to availability. Additional fee may apply.",
+    "late_check_out": "Subject to availability. Additional fee may apply."
+  },
+  "room_types": [
+    {
+      "name": "Deluxe Room",
+      "bed_configuration": "1 Queen Bed",
+      "max_adults": 2,
+      "max_children": 1,
+      "size": "28 sqm",
+      "base_rate_lkr": 28000,
+      "includes": ["Breakfast", "Free Wi-Fi", "Air Conditioning", "Smart TV", "Mini Fridge"]
+    },
+    {
+      "name": "Family Room",
+      "bed_configuration": "1 King Bed + 2 Single Beds",
+      "max_adults": 4,
+      "max_children": 2,
+      "size": "42 sqm",
+      "base_rate_lkr": 42000,
+      "includes": ["Breakfast", "Free Wi-Fi", "Air Conditioning", "Smart TV", "Mini Fridge", "Sofa Area"]
+    },
+    {
+      "name": "Executive Suite",
+      "bed_configuration": "1 King Bed",
+      "max_adults": 2,
+      "max_children": 1,
+      "size": "55 sqm",
+      "base_rate_lkr": 55000,
+      "includes": ["Breakfast", "Free Wi-Fi", "Living Area", "Bathtub", "Work Desk", "Coffee Machine"]
+    }
+  ],
+  "parking": {
+    "available": true,
+    "type": "On-site secure parking",
+    "cost": "Free for in-house guests",
+    "valet": true,
+    "ev_charging": false
+  },
+  "facilities": {
+    "pool": true,
+    "gym": true,
+    "spa": true,
+    "free_wifi": true,
+    "restaurant": true,
+    "airport_transfer": true,
+    "meeting_rooms": true,
+    "accessible_rooms": true,
+    "wheelchair_access": true
+  },
+  "dining": {
+    "breakfast": "06:30 - 10:00",
+    "restaurant_hours": "12:00 - 22:30",
+    "room_service": "24 hours",
+    "halal_options": true,
+    "vegetarian_options": true
+  },
+  "booking": {
+    "how_to_book": [
+      "Website booking form",
+      "Phone call to reservations",
+      "WhatsApp message",
+      "Email request"
+    ],
+    "required_details": [
+      "Guest full name",
+      "Check-in and check-out dates",
+      "Number of adults and children",
+      "Preferred room type",
+      "Contact number"
+    ]
+  },
+  "payment": {
+    "accepted_methods": ["Visa", "Mastercard", "Amex", "Cash", "Bank Transfer"],
+    "advance_payment": "First night charge may be required during peak season",
+    "security_deposit": "LKR 10,000 refundable hold for suites"
+  },
+  "policies": {
+    "cancellation": "Free cancellation up to 48 hours before check-in. Within 48 hours, first night charge applies.",
+    "no_show": "First night charge applies.",
+    "child_policy": "Children below 6 years stay free when using existing beds.",
+    "extra_bed": "Available on request at LKR 6,000 per night.",
+    "pets": "Pets are not allowed.",
+    "smoking": "Smoking is allowed only in designated outdoor areas."
+  },
+  "transport": {
+    "airport_distance": "32 km",
+    "airport_transfer_cost": "LKR 8,500 one way",
+    "nearest_bus_stop": "400 m",
+    "nearest_train_station": "2.5 km"
+  },
+  "accessibility": {
+    "elevator": true,
+    "wheelchair_access": true,
+    "accessible_toilets": true,
+    "hearing_assistance": false
+  },
+  "faq": [
+    {
+      "question": "Do you provide free parking?",
+      "answer": "Yes, secure on-site parking is free for all in-house guests."
+    },
+    {
+      "question": "Can I get an extra bed?",
+      "answer": "Yes, extra beds are available on request at LKR 6,000 per night."
+    },
+    {
+      "question": "What time is check-in?",
+      "answer": "Standard check-in time is 14:00 and check-out is 12:00."
+    },
+    {
+      "question": "Is airport pickup available?",
+      "answer": "Yes, airport transfer is available at LKR 8,500 one way."
+    }
+  ]
+}
