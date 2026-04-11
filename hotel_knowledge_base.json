@@ -3,8 +3,9 @@
   "contact": {
     "phone": "+94 11 234 5678",
     "whatsapp": "+94 77 123 4567",
-    "email": "reservations@serenevistahotel.lk",
-    "address": "No. 25, Lake Road, Colombo, Sri Lanka"
+    "email": "reservations@testhotel.lk",
+    "website": "https://www.testhotel.lk",
+    "address": "නො.25, ඇල පාර, කොළඹ, ශ්‍රී ලංකාව"
   },
   "checkin_checkout": {
     "check_in": "14:00",
@@ -16,6 +17,7 @@
     {
       "name": "Deluxe Room",
       "bed_configuration": "1 Queen Bed",
+      "bed_dimensions": "Queen Bed (Approx. 60 x 78 inches)",
       "max_adults": 2,
       "max_children": 1,
       "size": "28 sqm",
@@ -25,6 +27,7 @@
     {
       "name": "Family Room",
       "bed_configuration": "1 King Bed + 2 Single Beds",
+      "bed_dimensions": "King Bed (Approx. 72 x 78 inches), Single Bed (Approx. 36 x 75 inches)",
       "max_adults": 4,
       "max_children": 2,
       "size": "42 sqm",
@@ -34,6 +37,7 @@
     {
       "name": "Executive Suite",
       "bed_configuration": "1 King Bed",
+      "bed_dimensions": "King Bed (Approx. 72 x 78 inches)",
       "max_adults": 2,
       "max_children": 1,
       "size": "55 sqm",
@@ -45,6 +49,8 @@
     "available": true,
     "type": "On-site secure parking",
     "cost": "Free for in-house guests",
+    "capacity_total_vehicles": 80,
+    "capacity_note": "Approximate capacity. Subject to real-time availability.",
     "valet": true,
     "ev_charging": false
   },
@@ -65,6 +71,26 @@
     "room_service": "24 hours",
     "halal_options": true,
     "vegetarian_options": true
+  },
+  "kitchen": {
+    "self_cooking_allowed": false,
+    "policy_note": "ආරක්ෂක සහ සුවඳ පාලන හේතු නිසා කාමර තුළ ආහාර පිසීම සඳහා අවසර නොමැත.",
+    "available_items": ["විදුලි කේතලය", "තේ/කෝපි සෙට්"]
+  },
+  "nearby_places": {
+    "shops": "හෝටලයෙන් මීටර් 250 - 500 අතර දුරින් මිනි මාර්ට් සහ සිල්ලර කඩ කිහිපයක් ඇත",
+    "pharmacy": "24 පැය ෆාමසියක් කිලෝමීටර් 0.8ක් දුරින් ඇත",
+    "walking_time": "මිනිත්තු 5 - 10",
+    "note": "අවශ්‍ය නම් ඉදිරිපස කවුන්ටරයෙන් ඔබට ආසන්න ස්ථාන යෝජනා කරනු ඇත"
+  },
+  "events": {
+    "hosting_available": true,
+    "supported_event_types": ["උපන්දින සාද", "සංග්‍රහ උත්සව", "සමාගම් වැඩසටහන්", "කුඩා මංගල උත්සව"],
+    "hall_name": "ලේක් වීව් උත්සව ශාලාව",
+    "max_capacity": 180,
+    "catering_available": true,
+    "booking_contact": "+94 11 234 5678",
+    "note": "උත්සව දිනය, අමුත්තන් ගණන, සහ මෙනු අවශ්‍යතා අනුව අභිරුචි පැකේජ සකස් කර දේ."
   },
   "booking": {
     "how_to_book": [
@@ -95,6 +121,8 @@
     "smoking": "Smoking is allowed only in designated outdoor areas."
   },
   "transport": {
+    "city_center_distance": "5 km",
+    "city_center_travel_time": "මිනිත්තු 10",
     "airport_distance": "32 km",
     "airport_transfer_cost": "LKR 8,500 one way",
     "nearest_bus_stop": "400 m",
@@ -110,6 +138,10 @@
     {
       "question": "Do you provide free parking?",
       "answer": "Yes, secure on-site parking is free for all in-house guests."
+    },
+    {
+      "question": "How many vehicles can be parked?",
+      "answer": "The hotel can accommodate approximately 80 vehicles, subject to availability."
     },
     {
       "question": "Can I get an extra bed?",
