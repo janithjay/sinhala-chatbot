@@ -35,7 +35,7 @@
 1. Clone repository
 
 ```bash
-git clone https://github.com/<your-username>/sinhala-chatbot.git
+git clone https://github.com/janithjay/sinhala-chatbot.git
 cd sinhala-chatbot
 ```
 
