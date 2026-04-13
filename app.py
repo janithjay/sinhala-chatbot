@@ -105,6 +105,14 @@ QUERY_TERM_EXPANSIONS = {
 HISTORY_FILE = "chat_history.json"
 HOTEL_KB_FILE = "hotel_knowledge_base.json"
 MAX_CONTEXT_ITEMS = 8
+QUICK_PROMPTS = [
+    "කාමර වර්ග මොනවද?",
+    "කාමර මිල ගණන් කියන්න",
+    "චෙක් ඉන් චෙක් අවුට් කීයටද?",
+    "වාහන නැවතුම් තියෙනවද?",
+    "හෝටලයට යන්නෙ කොහොමද?",
+    "කාමරයක් කොහොමද වෙන් කරගන්නේ?",
+]
 
 st.set_page_config(page_title="සිංහල හෝටල් චැට්බොට්", page_icon="🏨", layout="wide")
 
@@ -753,11 +761,6 @@ with st.sidebar:
     st.info("මෙම බොට් එක හෝටල් වෙන්කිරීම් සහ නවාතැන් සම්බන්ධ ප්‍රශ්න සඳහා පමණක් සීමා කර ඇත.")
     st.caption("උදා: කාමර, ඇඳන්, වාහන නැවතුම්, පහසුකම්, පැමිණීම/පිටවීම, ආහාර, ගාස්තු, නීති")
 
-    if kb_data:
-        st.caption(f"📚 දැනුම් ගබඩාව: entries {len(knowledge_items)} load වී ඇත")
-    else:
-        st.error("hotel_knowledge_base.json ගොනුව නොමැත හෝ කියවිය නොහැක.")
-
     st.divider()
 
     if st.button("➕ නව සංවාදයක්", use_container_width=True):
@@ -820,8 +823,102 @@ with st.sidebar:
         st.error("❌ OLLAMA විසම්බන්ධිතයි")
         st.session_state.ollama_status = "Disconnected"
 
-st.title("🏨 සිංහල හෝටල් චැට්බොට්")
-st.caption("වෙන්කිරීමට පෙර දැනගත යුතු කාමර, පහසුකම්, නීති සහ ගාස්තු ගැන සිංහලෙන් අහන්න.")
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: #0b1220;
+        color: #e2e8f0;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.85);
+    }
+    [data-testid="stSidebar"] {
+        background: #0f172a;
+        border-right: 1px solid #1e293b;
+    }
+    [data-testid="stSidebar"] * {
+        color: #e2e8f0 !important;
+    }
+    [data-testid="stAppViewContainer"] {
+        background: radial-gradient(circle at 10% 0%, #111827 0%, #0b1220 45%, #070b14 100%);
+    }
+    [data-testid="stChatMessageContent"] {
+        color: #e2e8f0;
+    }
+    .stTextInput input, .stTextArea textarea {
+        background: #0f172a !important;
+        color: #e2e8f0 !important;
+        border: 1px solid #334155 !important;
+    }
+    .stChatInput input {
+        background: #0f172a !important;
+        color: #e2e8f0 !important;
+        border: 1px solid #334155 !important;
+    }
+    .stButton > button {
+        background: #1e293b;
+        color: #e2e8f0;
+        border: 1px solid #334155;
+    }
+    .stButton > button:hover {
+        background: #334155;
+        border-color: #475569;
+        color: #f8fafc;
+    }
+    .hero-box {
+        background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+    }
+    .hero-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 4px;
+    }
+    .hero-sub {
+        color: #cbd5e1;
+        font-size: 0.95rem;
+    }
+    .metric-chip {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: center;
+    }
+    .metric-chip .k { font-size: 0.78rem; color: #94a3b8; }
+    .metric-chip .v { font-size: 1rem; font-weight: 700; color: #f8fafc; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="hero-box">
+      <div class="hero-title">🏨 සිංහල හෝටල් චැට්බොට්</div>
+      <div class="hero-sub">වෙන්කිරීමට පෙර දැනගත යුතු කාමර, පහසුකම්, නීති සහ ගාස්තු ගැන සිංහලෙන් අහන්න.</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+if kb_data:
+    rooms_count = len(kb_data.get("room_types", []))
+    check_in = kb_data.get("checkin_checkout", {}).get("check_in", "-")
+    parking_cap = kb_data.get("parking", {}).get("capacity_total_vehicles", "-")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.markdown(f'<div class="metric-chip"><div class="k">කාමර වර්ග</div><div class="v">{rooms_count}</div></div>', unsafe_allow_html=True)
+    with c2:
+        st.markdown(f'<div class="metric-chip"><div class="k">Check-in</div><div class="v">{check_in}</div></div>', unsafe_allow_html=True)
+    with c3:
+        st.markdown(f'<div class="metric-chip"><div class="k">Parking Capacity</div><div class="v">{parking_cap}</div></div>', unsafe_allow_html=True)
+
 st.divider()
 
 current_chat = st.session_state.chats[st.session_state.current_chat_id]
@@ -831,7 +928,17 @@ for message in current_messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-prompt = st.chat_input("හෝටලය ගැන ඔබේ ප්‍රශ්නය අසන්න...")
+pending_prompt = None
+if len(current_messages) == 0:
+    st.caption("ඉක්මන් ප්‍රශ්න")
+    qp_cols = st.columns(3)
+    for i, q_text in enumerate(QUICK_PROMPTS):
+        with qp_cols[i % 3]:
+            if st.button(q_text, key=f"quick_prompt_{i}", use_container_width=True):
+                pending_prompt = q_text
+
+typed_prompt = st.chat_input("හෝටලය ගැන ඔබේ ප්‍රශ්නය අසන්න...")
+prompt = pending_prompt or typed_prompt
 
 if prompt:
     if st.session_state.ollama_status != "Connected":
